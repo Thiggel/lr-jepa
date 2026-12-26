@@ -190,8 +190,9 @@ model, vocab, cfg = load_checkpoint("checkpoints/fsa_lrjepa_td-s0.pt")
 
 Each file stores the weights, the configuration and the number of training steps. The files
 have been converted from the format of the original training code, and their weights are
-unchanged. The runs of `fsa_ranking` and its variants have a limit on the training time, so
-their number of steps can be smaller than the configured maximum. The three files of
+unchanged. Several runs, among them all runs of `fsa_ranking` and its variants, ended
+at a limit on the training time, so their number of steps can be smaller than the configured
+maximum. The three files of
 `fsa_td_on_frozen_lrjepa` start from `fsa_lrjepa` of seeds 0, 1 and 2 and share the seed of
 the head, whereas those of `fsa_td_on_frozen_random` share the random world model and differ
 in the seed of the head. `fsa_ranking_frozen_world_model` starts from
