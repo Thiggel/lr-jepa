@@ -17,7 +17,8 @@ The repository contains
 - the baselines of the paper, and
 - the training configurations of the main results and the ablations.
 
-The [trained checkpoints](#checkpoints) are attached to the release `v1.0.0`.
+The [trained checkpoints](#checkpoints) are available on
+[Hugging Face](https://huggingface.co/flaitenberger/lr-jepa).
 
 ## Installation
 
@@ -149,18 +150,16 @@ as `--with-consequences` below.
 
 ## Checkpoints
 
-The release [`v1.0.0`](https://github.com/Thiggel/lr-jepa/releases/tag/v1.0.0) contains
-124 checkpoints (7.2 GB), one file `<name>-s<seed>.pt` per model and seed. The file
+The Hugging Face repository [`flaitenberger/lr-jepa`](https://huggingface.co/flaitenberger/lr-jepa)
+contains 124 checkpoints (7.2 GB), one file `<name>-s<seed>.pt` per model and seed. The file
 `SHA256SUMS` lists their checksums.
 
 ```bash
-mkdir -p checkpoints
+pip install huggingface_hub
 # one file
-curl -L -o checkpoints/fsa_lrjepa_td-s0.pt \
-    https://github.com/Thiggel/lr-jepa/releases/download/v1.0.0/fsa_lrjepa_td-s0.pt
-# all seeds of one model, with the GitHub command line program
-gh release download v1.0.0 -R Thiggel/lr-jepa -D checkpoints -p 'fsa_lrjepa_td-*' -p SHA256SUMS
-(cd checkpoints && sha256sum --check --ignore-missing SHA256SUMS)
+hf download flaitenberger/lr-jepa fsa_lrjepa_td-s0.pt --local-dir checkpoints
+# all seeds of one model
+hf download flaitenberger/lr-jepa --include 'fsa_lrjepa_td-*' --local-dir checkpoints
 
 python -m lrjepa.planning.evaluate --ckpt checkpoints/fsa_lrjepa_td-s0.pt \
     --search icem --depth 4 --steps 11 16 --n-episodes 100 --out results/fsa_td_d4.json
