@@ -1,0 +1,32 @@
+# @package _global_
+defaults:
+- override /data: igsm
+run_name: igsm_no_prediction-s${seed}
+model:
+  target_encoder: online
+objective:
+  latent_pred:
+    weight: 0.0
+  counterfactual_state:
+    weight: 0.0
+  geo_horizon_rank:
+    weight: 0.0
+  hindsight_long_horizon_rank:
+    weight: 0.0
+  mismatched_goal_rank:
+    weight: 0.0
+  energy_cf_feasibility_rank:
+    weight: 0.0
+  geo_advantage_mse:
+    weight: 0.0
+  vicreg:
+    weight: 0.0
+  intent_prior_lm:
+    weight: 0.0
+  observed_action_ldad:
+    weight: 0.0
+  sigreg:
+    weight: 0.1
+train:
+  max_steps: 12500
+  checkpoint_every_steps: 200

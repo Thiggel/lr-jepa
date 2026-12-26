@@ -1,0 +1,28 @@
+name: fsa
+depth_range:
+- 6
+- 10
+branching_factor: 4
+side_facts_per_step: 2
+vocab_depth_cap: 64
+distractor_prob: 0.0
+max_distractors: 0
+train_size: 200000
+val_size: 200
+train_seed: 1
+val_seed: 2
+depth_uniform_anchors: true
+geo_rank_k: 2
+geo_rank_horizons:
+- 1
+- 2
+- 4
+- 8
+geo_rank_rollouts: 2
+invalid_counterfactual_k: 6
+invalid_counterfactual_unresolved_only: true
+invalid_counterfactual_resolved_k: 2
+rollout_counterfactual_k: 2
+rollout_solution_prob: 0.0
+anchors_per_problem: 0
+group_anchors: 1

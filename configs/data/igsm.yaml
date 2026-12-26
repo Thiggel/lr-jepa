@@ -1,0 +1,30 @@
+name: igsm
+modulus: 23
+n_vars_range:
+- 6
+- 12
+leaf_prob: 0.35
+steps_range:
+- 3
+- 9
+distractor_prob: 0.0
+max_distractors: 2
+train_size: 100000
+val_size: 500
+train_seed: 1
+val_seed: 2
+depth_uniform_anchors: true
+geo_rank_k: 2
+geo_rank_horizons:
+- 1
+- 2
+- 4
+- 8
+geo_rank_rollouts: 2
+invalid_counterfactual_k: 6
+invalid_counterfactual_unresolved_only: true
+invalid_counterfactual_resolved_k: 2
+rollout_counterfactual_k: 2
+rollout_solution_prob: 0.0
+anchors_per_problem: 0
+group_anchors: 1

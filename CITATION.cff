@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper.
+title: "Language-Reasoning JEPA: A Latent World Model for Planning over Language"
+type: software
+license: MIT
+authors:
+  - {family-names: Laitenberger, given-names: Filipe}
+  - {family-names: Haller, given-names: Patrick}
+  - {family-names: Akbik, given-names: Alan}
+preferred-citation:
+  type: conference-paper
+  title: "Language-Reasoning JEPA: A Latent World Model for Planning over Language"
+  authors:
+    - {family-names: Laitenberger, given-names: Filipe}
+    - {family-names: Haller, given-names: Patrick}
+    - {family-names: Akbik, given-names: Alan}
+  collection-title: International Conference on Learning Representations
+  year: 2027

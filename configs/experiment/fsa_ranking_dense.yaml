@@ -1,0 +1,27 @@
+# @package _global_
+# Ranking model trained on 19 positions of every trajectory with 26 candidate
+# actions each (2 feasible, 16 infeasible, 8 redundant) and 8 counterfactual rollouts.
+defaults:
+- override /data: fsa
+run_name: fsa_ranking_dense-s${seed}
+model:
+  d_model: 128
+objective:
+  latent_rollout_pred:
+    weight: 1.0
+  latent_cf_rollout_pred:
+    weight: 1.0
+  geo_advantage_mse:
+    weight: 0.0
+train:
+  max_steps: 600
+  checkpoint_every_steps: 200
+  batch_size: 38
+  microbatch_size: 19
+data:
+  group_anchors: 19
+  anchors_per_problem: 19
+  depth_uniform_anchors: false
+  invalid_counterfactual_k: 16
+  invalid_counterfactual_resolved_k: 8
+  rollout_counterfactual_k: 8

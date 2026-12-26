@@ -1,0 +1,5 @@
+# @package _global_
+# World model with a ranking head on iGSM (all defaults of train.yaml).
+defaults:
+- override /data: igsm
+run_name: igsm_ranking-s${seed}

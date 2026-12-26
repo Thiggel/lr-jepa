@@ -1,0 +1,15 @@
+# @package _global_
+# World model with a ranking head: EMA target encoder, VICReg, language-model loss,
+# action decoder and ranking losses (all defaults of train.yaml).
+defaults:
+- override /data: fsa
+run_name: fsa_ranking-s${seed}
+model:
+  d_model: 128
+train:
+  max_steps: 600
+  checkpoint_every_steps: 200
+  batch_size: 38
+  microbatch_size: 19
+data:
+  group_anchors: 19

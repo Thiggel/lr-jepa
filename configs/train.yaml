@@ -1,0 +1,116 @@
+defaults:
+- _self_
+- data: fsa
+- experiment: null
+- size: null
+seed: 0
+device: cuda
+run_name: lrjepa
+out_dir: runs/${run_name}
+init_from: null  # checkpoint of this trainer to start from
+freeze_backbone: false  # train only the energy head
+model:
+  d_model: 256
+  n_layers: 4
+  n_heads: 8
+  ff_mult: 4
+  max_len: 4096
+  pos_kind: learned
+  init_from_lm: null
+  encoder_mode: full
+  target_encoder: ema
+  teacher_chunk: 96
+  predictor_kind: causal
+  predictor_layers: 2
+  predictor_heads: 8
+  predictor_hidden_mult: 4
+  predictor_residual: true
+  energy_head_kind: mlp
+  energy_hidden_mult: 2
+  geo_horizon_input: false
+  energy_cf_scope: all
+  value_detach: false
+  ldad_max_len: 16
+  lm_loss_on: all_solution
+objective:
+  latent_pred:
+    weight: 1.0
+    kind: smooth_l1
+    norm_targets: true
+  latent_rollout_pred:
+    weight: 0.0
+    kind: smooth_l1
+    norm_targets: true
+    ks:
+    - 1
+    - 2
+    - 4
+  counterfactual_state:
+    weight: 1.0
+    kind: smooth_l1
+    norm_targets: true
+  sigreg:
+    weight: 0.0
+    num_slices: 256
+  vicreg:
+    weight: 1.0
+    std_target: 1.0
+    cov_weight: 0.04
+    action_weight: 0.1
+  td_value:
+    weight: 0.0
+    gamma: 0.98
+    kind: tdq
+    tau: 0.9
+  geo_horizon_rank:
+    weight: 1.0
+    kind: logistic
+    margin: 0.5
+    label_gap: 0.02
+    temperature: 0.3
+    teacher_temperature: 0.1
+  geo_advantage_mse:
+    weight: 0.25
+    target_scale: 1.0
+  energy_cf_feasibility_rank:
+    weight: 4.0
+  hindsight_long_horizon_rank:
+    weight: 1.0
+    max_h: null
+  mismatched_goal_rank:
+    weight: 1.0
+  intent_prior_lm:
+    weight: 1.0
+    detach_state: false
+  observed_action_ldad:
+    weight: 1.0
+  latent_cf_rollout_pred:
+    weight: 0.0
+train:
+  batch_size: 8
+  microbatch_size: 8
+  num_workers: 24
+  epochs: 1
+  lr: 0.0001
+  encoder_lr_mult: 1.0
+  betas:
+  - 0.9
+  - 0.95
+  lr_floor: 0.05
+  weight_decay: 0.05
+  warmup_steps: 200
+  grad_clip: 5.0
+  ema_start: 0.99
+  ema_end: 0.999
+  log_every: 20
+  eval_batches: 20
+  precision: bf16
+  max_steps: null
+  checkpoint_every_steps: 500
+  max_seconds: null
+hydra:
+  run:
+    dir: ${out_dir}
+  output_subdir: null
+  job:
+    chdir: false

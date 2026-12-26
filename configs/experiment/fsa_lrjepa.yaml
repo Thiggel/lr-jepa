@@ -1,0 +1,33 @@
+# @package _global_
+defaults:
+- override /data: fsa
+run_name: fsa_lrjepa-s${seed}
+model:
+  target_encoder: online
+  d_model: 128
+objective:
+  geo_horizon_rank:
+    weight: 0.0
+  hindsight_long_horizon_rank:
+    weight: 0.0
+  mismatched_goal_rank:
+    weight: 0.0
+  energy_cf_feasibility_rank:
+    weight: 0.0
+  geo_advantage_mse:
+    weight: 0.0
+  vicreg:
+    weight: 0.0
+  intent_prior_lm:
+    weight: 0.0
+  observed_action_ldad:
+    weight: 0.0
+  sigreg:
+    weight: 1.0
+train:
+  max_steps: 3000
+  checkpoint_every_steps: 200
+  batch_size: 38
+  microbatch_size: 19
+data:
+  group_anchors: 19

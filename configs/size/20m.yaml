@@ -1,0 +1,7 @@
+# @package _global_
+model:
+  d_model: 384
+  n_layers: 5
+  predictor_layers: 3
+train:
+  lr: 1.0e-4
