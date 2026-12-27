@@ -73,7 +73,10 @@ def main() -> None:
     group.add_argument("--depth", type=int, default=1,
                        help="number of imagined actions")
     group.add_argument("--aggregate", choices=AGGREGATES, default="mean_prefix",
-                       help="energy of a plan: mean over its prefixes or its endpoint")
+                       help="score of a plan: mean over its prefixes, its endpoint, or the "
+                            "standardised and discounted sum described in the README")
+    group.add_argument("--discount", type=float, default=0.8,
+                       help="weight ratio of successive depths for --aggregate lookahead")
     group.add_argument("--beam-size", type=int, default=64)
     group.add_argument("--branch", type=int, default=4)
     group.add_argument("--population", type=int, default=128)
@@ -91,7 +94,7 @@ def main() -> None:
         scorer=args.scorer, search=args.search, depth=args.depth,
         aggregate=args.aggregate, beam_size=args.beam_size, branch=args.branch,
         population=args.population, iterations=args.iterations,
-        cap_mult=args.cap_mult)
+        cap_mult=args.cap_mult, discount=args.discount)
     problems = build_problems(args, cfg.data, vocab)
     device_type = torch.device(args.device).type
     with torch.inference_mode(), torch.autocast(

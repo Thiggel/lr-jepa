@@ -1,0 +1,1159 @@
+
+############ ID band depth (6, 10) ############
+
+=== JEPA d4 episode 0  depth=8 gold_len=15 rules=80
+  goal: Prove that c8 is juniper.
+
+    menu=3 gold=[If c0 is south and c0 is olive, then c1 is juniper.]
+    pick feasible-off-path: If c0 is olive, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=2 gold=[If c0 is south and c0 is olive, then c1 is juniper.]
+    pick feasible-off-path: If c0 is olive, then c0 is amber-side.
+      -> c0 is amber-side.
+    menu=1 gold=[If c0 is south and c0 is olive, then c1 is juniper.]
+    pick ==GOLD: If c0 is south and c0 is olive, then c1 is juniper.
+      -> c1 is juniper.
+    menu=3 gold=[If c1 is juniper, then c1 is east.]
+    pick ==GOLD: If c1 is juniper, then c1 is east.
+      -> c1 is east.
+    menu=3 gold=[If c1 is east and c1 is juniper, then c2 is violet.]
+    pick ==GOLD: If c1 is east and c1 is juniper, then c2 is violet.
+      -> c2 is violet.
+    menu=5 gold=[If c2 is violet, then c2 is east.]
+    pick ==GOLD: If c2 is violet, then c2 is east.
+      -> c2 is east.
+    menu=5 gold=[If c2 is east and c2 is violet, then c3 is poppy.]
+    pick ==GOLD: If c2 is east and c2 is violet, then c3 is poppy.
+      -> c3 is poppy.
+    menu=7 gold=[If c3 is poppy, then c3 is north.]
+    pick ==GOLD: If c3 is poppy, then c3 is north.
+      -> c3 is north.
+    menu=7 gold=[If c3 is north and c3 is poppy, then c4 is hazel.]
+    pick ==GOLD: If c3 is north and c3 is poppy, then c4 is hazel.
+      -> c4 is hazel.
+    menu=9 gold=[If c4 is hazel, then c4 is south.]
+    pick ==GOLD: If c4 is hazel, then c4 is south.
+      -> c4 is south.
+    menu=9 gold=[If c4 is south and c4 is hazel, then c5 is juniper.]
+    pick ==GOLD: If c4 is south and c4 is hazel, then c5 is juniper.
+      -> c5 is juniper.
+    menu=11 gold=[If c5 is juniper, then c5 is south.]
+    pick ==GOLD: If c5 is juniper, then c5 is south.
+      -> c5 is south.
+    menu=11 gold=[If c5 is south and c5 is juniper, then c6 is violet.]
+    pick ==GOLD: If c5 is south and c5 is juniper, then c6 is violet.
+      -> c6 is violet.
+    menu=13 gold=[If c6 is violet, then c6 is north.]
+    pick ==GOLD: If c6 is violet, then c6 is north.
+      -> c6 is north.
+    menu=13 gold=[If c6 is north and c6 is violet, then c7 is coral.]
+    pick ==GOLD: If c6 is north and c6 is violet, then c7 is coral.
+      -> c7 is coral.
+    menu=15 gold=[If c7 is coral, then c7 is north.]
+    pick ==GOLD: If c7 is coral, then c7 is north.
+      -> c7 is north.
+    menu=15 gold=[If c7 is north and c7 is coral, then c8 is juniper.]
+    pick ==GOLD: If c7 is north and c7 is coral, then c8 is juniper.
+      -> c8 is juniper.
+  RESULT solved=True steps=17 necessary=15
+
+=== JEPA d4 episode 1  depth=10 gold_len=19 rules=100
+  goal: Prove that c10 is willow.
+
+    menu=3 gold=[If c0 is south and c0 is amber, then c1 is meadow.]
+    pick feasible-off-path: If c0 is amber, then c0 is ivory-side.
+      -> c0 is ivory-side.
+    menu=2 gold=[If c0 is south and c0 is amber, then c1 is meadow.]
+    pick feasible-off-path: If c0 is amber, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=1 gold=[If c0 is south and c0 is amber, then c1 is meadow.]
+    pick ==GOLD: If c0 is south and c0 is amber, then c1 is meadow.
+      -> c1 is meadow.
+    menu=3 gold=[If c1 is meadow, then c1 is north.]
+    pick ==GOLD: If c1 is meadow, then c1 is north.
+      -> c1 is north.
+    menu=3 gold=[If c1 is north and c1 is meadow, then c2 is meadow.]
+    pick ==GOLD: If c1 is north and c1 is meadow, then c2 is meadow.
+      -> c2 is meadow.
+    menu=5 gold=[If c2 is meadow, then c2 is north.]
+    pick ==GOLD: If c2 is meadow, then c2 is north.
+      -> c2 is north.
+    menu=5 gold=[If c2 is north and c2 is meadow, then c3 is elm.]
+    pick ==GOLD: If c2 is north and c2 is meadow, then c3 is elm.
+      -> c3 is elm.
+    menu=7 gold=[If c3 is elm, then c3 is south.]
+    pick ==GOLD: If c3 is elm, then c3 is south.
+      -> c3 is south.
+    menu=7 gold=[If c3 is south and c3 is elm, then c4 is teal.]
+    pick ==GOLD: If c3 is south and c3 is elm, then c4 is teal.
+      -> c4 is teal.
+    menu=9 gold=[If c4 is teal, then c4 is east.]
+    pick ==GOLD: If c4 is teal, then c4 is east.
+      -> c4 is east.
+    menu=9 gold=[If c4 is east and c4 is teal, then c5 is willow.]
+    pick ==GOLD: If c4 is east and c4 is teal, then c5 is willow.
+      -> c5 is willow.
+    menu=11 gold=[If c5 is willow, then c5 is north.]
+    pick ==GOLD: If c5 is willow, then c5 is north.
+      -> c5 is north.
+    menu=11 gold=[If c5 is north and c5 is willow, then c6 is willow.]
+    pick ==GOLD: If c5 is north and c5 is willow, then c6 is willow.
+      -> c6 is willow.
+    menu=13 gold=[If c6 is willow, then c6 is north.]
+    pick ==GOLD: If c6 is willow, then c6 is north.
+      -> c6 is north.
+    menu=13 gold=[If c6 is north and c6 is willow, then c7 is birch.]
+    pick ==GOLD: If c6 is north and c6 is willow, then c7 is birch.
+      -> c7 is birch.
+    menu=15 gold=[If c7 is birch, then c7 is east.]
+    pick ==GOLD: If c7 is birch, then c7 is east.
+      -> c7 is east.
+    menu=15 gold=[If c7 is east and c7 is birch, then c8 is elm.]
+    pick ==GOLD: If c7 is east and c7 is birch, then c8 is elm.
+      -> c8 is elm.
+    menu=17 gold=[If c8 is elm, then c8 is south.]
+    pick ==GOLD: If c8 is elm, then c8 is south.
+      -> c8 is south.
+    menu=17 gold=[If c8 is south and c8 is elm, then c9 is cedar.]
+    pick ==GOLD: If c8 is south and c8 is elm, then c9 is cedar.
+      -> c9 is cedar.
+    menu=19 gold=[If c9 is cedar, then c9 is north.]
+    pick ==GOLD: If c9 is cedar, then c9 is north.
+      -> c9 is north.
+    menu=19 gold=[If c9 is north and c9 is cedar, then c10 is willow.]
+    pick ==GOLD: If c9 is north and c9 is cedar, then c10 is willow.
+      -> c10 is willow.
+  RESULT solved=True steps=21 necessary=19
+
+=== JEPA d4 episode 2  depth=10 gold_len=19 rules=100
+  goal: Prove that c10 is willow.
+
+    menu=3 gold=[If c0 is east and c0 is lime, then c1 is birch.]
+    pick feasible-off-path: If c0 is lime, then c0 is amber-side.
+      -> c0 is amber-side.
+    menu=2 gold=[If c0 is east and c0 is lime, then c1 is birch.]
+    pick feasible-off-path: If c0 is lime, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=1 gold=[If c0 is east and c0 is lime, then c1 is birch.]
+    pick ==GOLD: If c0 is east and c0 is lime, then c1 is birch.
+      -> c1 is birch.
+    menu=3 gold=[If c1 is birch, then c1 is north.]
+    pick ==GOLD: If c1 is birch, then c1 is north.
+      -> c1 is north.
+    menu=3 gold=[If c1 is north and c1 is birch, then c2 is orchid.]
+    pick ==GOLD: If c1 is north and c1 is birch, then c2 is orchid.
+      -> c2 is orchid.
+    menu=5 gold=[If c2 is orchid, then c2 is north.]
+    pick ==GOLD: If c2 is orchid, then c2 is north.
+      -> c2 is north.
+    menu=5 gold=[If c2 is north and c2 is orchid, then c3 is cedar.]
+    pick ==GOLD: If c2 is north and c2 is orchid, then c3 is cedar.
+      -> c3 is cedar.
+    menu=7 gold=[If c3 is cedar, then c3 is west.]
+    pick ==GOLD: If c3 is cedar, then c3 is west.
+      -> c3 is west.
+    menu=7 gold=[If c3 is west and c3 is cedar, then c4 is poppy.]
+    pick ==GOLD: If c3 is west and c3 is cedar, then c4 is poppy.
+      -> c4 is poppy.
+    menu=9 gold=[If c4 is poppy, then c4 is north.]
+    pick ==GOLD: If c4 is poppy, then c4 is north.
+      -> c4 is north.
+    menu=9 gold=[If c4 is north and c4 is poppy, then c5 is cedar.]
+    pick ==GOLD: If c4 is north and c4 is poppy, then c5 is cedar.
+      -> c5 is cedar.
+    menu=11 gold=[If c5 is cedar, then c5 is west.]
+    pick ==GOLD: If c5 is cedar, then c5 is west.
+      -> c5 is west.
+    menu=11 gold=[If c5 is west and c5 is cedar, then c6 is willow.]
+    pick ==GOLD: If c5 is west and c5 is cedar, then c6 is willow.
+      -> c6 is willow.
+    menu=13 gold=[If c6 is willow, then c6 is east.]
+    pick ==GOLD: If c6 is willow, then c6 is east.
+      -> c6 is east.
+    menu=13 gold=[If c6 is east and c6 is willow, then c7 is birch.]
+    pick ==GOLD: If c6 is east and c6 is willow, then c7 is birch.
+      -> c7 is birch.
+    menu=15 gold=[If c7 is birch, then c7 is west.]
+    pick ==GOLD: If c7 is birch, then c7 is west.
+      -> c7 is west.
+    menu=15 gold=[If c7 is west and c7 is birch, then c8 is olive.]
+    pick ==GOLD: If c7 is west and c7 is birch, then c8 is olive.
+      -> c8 is olive.
+    menu=17 gold=[If c8 is olive, then c8 is east.]
+    pick ==GOLD: If c8 is olive, then c8 is east.
+      -> c8 is east.
+    menu=17 gold=[If c8 is east and c8 is olive, then c9 is granite.]
+    pick ==GOLD: If c8 is east and c8 is olive, then c9 is granite.
+      -> c9 is granite.
+    menu=19 gold=[If c9 is granite, then c9 is north.]
+    pick ==GOLD: If c9 is granite, then c9 is north.
+      -> c9 is north.
+    menu=19 gold=[If c9 is north and c9 is granite, then c10 is willow.]
+    pick ==GOLD: If c9 is north and c9 is granite, then c10 is willow.
+      -> c10 is willow.
+  RESULT solved=True steps=21 necessary=19
+
+=== TOKEN-LM episode 0  depth=8 gold_len=15 rules=80
+  goal: Prove that c8 is juniper.
+
+    menu=3 gold=[If c0 is south and c0 is olive, then c1 is juniper.]
+    pick ==GOLD: If c0 is south and c0 is olive, then c1 is juniper.
+      -> c1 is juniper.
+    menu=5 gold=[If c1 is juniper, then c1 is east.]
+    pick ==GOLD: If c1 is juniper, then c1 is east.
+      -> c1 is east.
+    menu=5 gold=[If c1 is east and c1 is juniper, then c2 is violet.]
+    pick ==GOLD: If c1 is east and c1 is juniper, then c2 is violet.
+      -> c2 is violet.
+    menu=7 gold=[If c2 is violet, then c2 is east.]
+    pick ==GOLD: If c2 is violet, then c2 is east.
+      -> c2 is east.
+    menu=7 gold=[If c2 is east and c2 is violet, then c3 is poppy.]
+    pick ==GOLD: If c2 is east and c2 is violet, then c3 is poppy.
+      -> c3 is poppy.
+    menu=9 gold=[If c3 is poppy, then c3 is north.]
+    pick ==GOLD: If c3 is poppy, then c3 is north.
+      -> c3 is north.
+    menu=9 gold=[If c3 is north and c3 is poppy, then c4 is hazel.]
+    pick ==GOLD: If c3 is north and c3 is poppy, then c4 is hazel.
+      -> c4 is hazel.
+    menu=11 gold=[If c4 is hazel, then c4 is south.]
+    pick ==GOLD: If c4 is hazel, then c4 is south.
+      -> c4 is south.
+    menu=11 gold=[If c4 is south and c4 is hazel, then c5 is juniper.]
+    pick ==GOLD: If c4 is south and c4 is hazel, then c5 is juniper.
+      -> c5 is juniper.
+    menu=13 gold=[If c5 is juniper, then c5 is south.]
+    pick ==GOLD: If c5 is juniper, then c5 is south.
+      -> c5 is south.
+    menu=13 gold=[If c5 is south and c5 is juniper, then c6 is violet.]
+    pick ==GOLD: If c5 is south and c5 is juniper, then c6 is violet.
+      -> c6 is violet.
+    menu=15 gold=[If c6 is violet, then c6 is north.]
+    pick ==GOLD: If c6 is violet, then c6 is north.
+      -> c6 is north.
+    menu=15 gold=[If c6 is north and c6 is violet, then c7 is coral.]
+    pick ==GOLD: If c6 is north and c6 is violet, then c7 is coral.
+      -> c7 is coral.
+    menu=17 gold=[If c7 is coral, then c7 is north.]
+    pick ==GOLD: If c7 is coral, then c7 is north.
+      -> c7 is north.
+    menu=17 gold=[If c7 is north and c7 is coral, then c8 is juniper.]
+    pick ==GOLD: If c7 is north and c7 is coral, then c8 is juniper.
+      -> c8 is juniper.
+  RESULT solved=True steps=15 necessary=15
+
+=== TOKEN-LM episode 1  depth=10 gold_len=19 rules=100
+  goal: Prove that c10 is willow.
+
+    menu=3 gold=[If c0 is south and c0 is amber, then c1 is meadow.]
+    pick ==GOLD: If c0 is south and c0 is amber, then c1 is meadow.
+      -> c1 is meadow.
+    menu=5 gold=[If c1 is meadow, then c1 is north.]
+    pick ==GOLD: If c1 is meadow, then c1 is north.
+      -> c1 is north.
+    menu=5 gold=[If c1 is north and c1 is meadow, then c2 is meadow.]
+    pick ==GOLD: If c1 is north and c1 is meadow, then c2 is meadow.
+      -> c2 is meadow.
+    menu=7 gold=[If c2 is meadow, then c2 is north.]
+    pick ==GOLD: If c2 is meadow, then c2 is north.
+      -> c2 is north.
+    menu=7 gold=[If c2 is north and c2 is meadow, then c3 is elm.]
+    pick ==GOLD: If c2 is north and c2 is meadow, then c3 is elm.
+      -> c3 is elm.
+    menu=9 gold=[If c3 is elm, then c3 is south.]
+    pick ==GOLD: If c3 is elm, then c3 is south.
+      -> c3 is south.
+    menu=9 gold=[If c3 is south and c3 is elm, then c4 is teal.]
+    pick ==GOLD: If c3 is south and c3 is elm, then c4 is teal.
+      -> c4 is teal.
+    menu=11 gold=[If c4 is teal, then c4 is east.]
+    pick ==GOLD: If c4 is teal, then c4 is east.
+      -> c4 is east.
+    menu=11 gold=[If c4 is east and c4 is teal, then c5 is willow.]
+    pick ==GOLD: If c4 is east and c4 is teal, then c5 is willow.
+      -> c5 is willow.
+    menu=13 gold=[If c5 is willow, then c5 is north.]
+    pick ==GOLD: If c5 is willow, then c5 is north.
+      -> c5 is north.
+    menu=13 gold=[If c5 is north and c5 is willow, then c6 is willow.]
+    pick ==GOLD: If c5 is north and c5 is willow, then c6 is willow.
+      -> c6 is willow.
+    menu=15 gold=[If c6 is willow, then c6 is north.]
+    pick ==GOLD: If c6 is willow, then c6 is north.
+      -> c6 is north.
+    menu=15 gold=[If c6 is north and c6 is willow, then c7 is birch.]
+    pick ==GOLD: If c6 is north and c6 is willow, then c7 is birch.
+      -> c7 is birch.
+    menu=17 gold=[If c7 is birch, then c7 is east.]
+    pick ==GOLD: If c7 is birch, then c7 is east.
+      -> c7 is east.
+    menu=17 gold=[If c7 is east and c7 is birch, then c8 is elm.]
+    pick ==GOLD: If c7 is east and c7 is birch, then c8 is elm.
+      -> c8 is elm.
+    menu=19 gold=[If c8 is elm, then c8 is south.]
+    pick ==GOLD: If c8 is elm, then c8 is south.
+      -> c8 is south.
+    menu=19 gold=[If c8 is south and c8 is elm, then c9 is cedar.]
+    pick ==GOLD: If c8 is south and c8 is elm, then c9 is cedar.
+      -> c9 is cedar.
+    menu=21 gold=[If c9 is cedar, then c9 is north.]
+    pick ==GOLD: If c9 is cedar, then c9 is north.
+      -> c9 is north.
+    menu=21 gold=[If c9 is north and c9 is cedar, then c10 is willow.]
+    pick ==GOLD: If c9 is north and c9 is cedar, then c10 is willow.
+      -> c10 is willow.
+  RESULT solved=True steps=19 necessary=19
+
+=== TOKEN-LM episode 2  depth=10 gold_len=19 rules=100
+  goal: Prove that c10 is willow.
+
+    menu=3 gold=[If c0 is east and c0 is lime, then c1 is birch.]
+    pick ==GOLD: If c0 is east and c0 is lime, then c1 is birch.
+      -> c1 is birch.
+    menu=5 gold=[If c1 is birch, then c1 is north.]
+    pick ==GOLD: If c1 is birch, then c1 is north.
+      -> c1 is north.
+    menu=5 gold=[If c1 is north and c1 is birch, then c2 is orchid.]
+    pick ==GOLD: If c1 is north and c1 is birch, then c2 is orchid.
+      -> c2 is orchid.
+    menu=7 gold=[If c2 is orchid, then c2 is north.]
+    pick ==GOLD: If c2 is orchid, then c2 is north.
+      -> c2 is north.
+    menu=7 gold=[If c2 is north and c2 is orchid, then c3 is cedar.]
+    pick ==GOLD: If c2 is north and c2 is orchid, then c3 is cedar.
+      -> c3 is cedar.
+    menu=9 gold=[If c3 is cedar, then c3 is west.]
+    pick ==GOLD: If c3 is cedar, then c3 is west.
+      -> c3 is west.
+    menu=9 gold=[If c3 is west and c3 is cedar, then c4 is poppy.]
+    pick ==GOLD: If c3 is west and c3 is cedar, then c4 is poppy.
+      -> c4 is poppy.
+    menu=11 gold=[If c4 is poppy, then c4 is north.]
+    pick ==GOLD: If c4 is poppy, then c4 is north.
+      -> c4 is north.
+    menu=11 gold=[If c4 is north and c4 is poppy, then c5 is cedar.]
+    pick ==GOLD: If c4 is north and c4 is poppy, then c5 is cedar.
+      -> c5 is cedar.
+    menu=13 gold=[If c5 is cedar, then c5 is west.]
+    pick ==GOLD: If c5 is cedar, then c5 is west.
+      -> c5 is west.
+    menu=13 gold=[If c5 is west and c5 is cedar, then c6 is willow.]
+    pick ==GOLD: If c5 is west and c5 is cedar, then c6 is willow.
+      -> c6 is willow.
+    menu=15 gold=[If c6 is willow, then c6 is east.]
+    pick ==GOLD: If c6 is willow, then c6 is east.
+      -> c6 is east.
+    menu=15 gold=[If c6 is east and c6 is willow, then c7 is birch.]
+    pick ==GOLD: If c6 is east and c6 is willow, then c7 is birch.
+      -> c7 is birch.
+    menu=17 gold=[If c7 is birch, then c7 is west.]
+    pick ==GOLD: If c7 is birch, then c7 is west.
+      -> c7 is west.
+    menu=17 gold=[If c7 is west and c7 is birch, then c8 is olive.]
+    pick ==GOLD: If c7 is west and c7 is birch, then c8 is olive.
+      -> c8 is olive.
+    menu=19 gold=[If c8 is olive, then c8 is east.]
+    pick ==GOLD: If c8 is olive, then c8 is east.
+      -> c8 is east.
+    menu=19 gold=[If c8 is east and c8 is olive, then c9 is granite.]
+    pick ==GOLD: If c8 is east and c8 is olive, then c9 is granite.
+      -> c9 is granite.
+    menu=21 gold=[If c9 is granite, then c9 is north.]
+    pick ==GOLD: If c9 is granite, then c9 is north.
+      -> c9 is north.
+    menu=21 gold=[If c9 is north and c9 is granite, then c10 is willow.]
+    pick ==GOLD: If c9 is north and c9 is granite, then c10 is willow.
+      -> c10 is willow.
+  RESULT solved=True steps=19 necessary=19
+
+############ OOD band depth (11, 16) ############
+
+=== JEPA d4 episode 0  depth=13 gold_len=25 rules=130
+  goal: Prove that c13 is juniper.
+
+    menu=3 gold=[If c0 is south and c0 is cedar, then c1 is pearl.]
+    pick feasible-off-path: If c0 is cedar, then c0 is ruby-side.
+      -> c0 is ruby-side.
+    menu=2 gold=[If c0 is south and c0 is cedar, then c1 is pearl.]
+    pick feasible-off-path: If c0 is cedar, then c0 is amber-side.
+      -> c0 is amber-side.
+    menu=1 gold=[If c0 is south and c0 is cedar, then c1 is pearl.]
+    pick ==GOLD: If c0 is south and c0 is cedar, then c1 is pearl.
+      -> c1 is pearl.
+    menu=3 gold=[If c1 is pearl, then c1 is south.]
+    pick ==GOLD: If c1 is pearl, then c1 is south.
+      -> c1 is south.
+    menu=3 gold=[If c1 is south and c1 is pearl, then c2 is maple.]
+    pick ==GOLD: If c1 is south and c1 is pearl, then c2 is maple.
+      -> c2 is maple.
+    menu=5 gold=[If c2 is maple, then c2 is north.]
+    pick ==GOLD: If c2 is maple, then c2 is north.
+      -> c2 is north.
+    menu=5 gold=[If c2 is north and c2 is maple, then c3 is violet.]
+    pick ==GOLD: If c2 is north and c2 is maple, then c3 is violet.
+      -> c3 is violet.
+    menu=7 gold=[If c3 is violet, then c3 is east.]
+    pick ==GOLD: If c3 is violet, then c3 is east.
+      -> c3 is east.
+    menu=7 gold=[If c3 is east and c3 is violet, then c4 is harbor.]
+    pick ==GOLD: If c3 is east and c3 is violet, then c4 is harbor.
+      -> c4 is harbor.
+    menu=9 gold=[If c4 is harbor, then c4 is south.]
+    pick ==GOLD: If c4 is harbor, then c4 is south.
+      -> c4 is south.
+    menu=9 gold=[If c4 is south and c4 is harbor, then c5 is maple.]
+    pick ==GOLD: If c4 is south and c4 is harbor, then c5 is maple.
+      -> c5 is maple.
+    menu=11 gold=[If c5 is maple, then c5 is west.]
+    pick ==GOLD: If c5 is maple, then c5 is west.
+      -> c5 is west.
+    menu=11 gold=[If c5 is west and c5 is maple, then c6 is ivory.]
+    pick ==GOLD: If c5 is west and c5 is maple, then c6 is ivory.
+      -> c6 is ivory.
+    menu=13 gold=[If c6 is ivory, then c6 is south.]
+    pick ==GOLD: If c6 is ivory, then c6 is south.
+      -> c6 is south.
+    menu=13 gold=[If c6 is south and c6 is ivory, then c7 is cobalt.]
+    pick ==GOLD: If c6 is south and c6 is ivory, then c7 is cobalt.
+      -> c7 is cobalt.
+    menu=15 gold=[If c7 is cobalt, then c7 is east.]
+    pick ==GOLD: If c7 is cobalt, then c7 is east.
+      -> c7 is east.
+    menu=15 gold=[If c7 is east and c7 is cobalt, then c8 is lime.]
+    pick ==GOLD: If c7 is east and c7 is cobalt, then c8 is lime.
+      -> c8 is lime.
+    menu=17 gold=[If c8 is lime, then c8 is west.]
+    pick ==GOLD: If c8 is lime, then c8 is west.
+      -> c8 is west.
+    menu=17 gold=[If c8 is west and c8 is lime, then c9 is maple.]
+    pick ==GOLD: If c8 is west and c8 is lime, then c9 is maple.
+      -> c9 is maple.
+    menu=19 gold=[If c9 is maple, then c9 is north.]
+    pick ==GOLD: If c9 is maple, then c9 is north.
+      -> c9 is north.
+    menu=19 gold=[If c9 is north and c9 is maple, then c10 is hazel.]
+    pick ==GOLD: If c9 is north and c9 is maple, then c10 is hazel.
+      -> c10 is hazel.
+    menu=21 gold=[If c10 is hazel, then c10 is south.]
+    pick feasible-off-path: If c8 is lime, then c8 is granite-side.
+      -> c8 is granite-side.
+    menu=20 gold=[If c10 is hazel, then c10 is south.]
+    pick ==GOLD: If c10 is hazel, then c10 is south.
+      -> c10 is south.
+    menu=20 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick feasible-off-path: If c7 is cobalt, then c7 is granite-side.
+      -> c7 is granite-side.
+    menu=19 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick ==GOLD: If c10 is south and c10 is hazel, then c11 is juniper.
+      -> c11 is juniper.
+    menu=21 gold=[If c11 is juniper, then c11 is west.]
+    pick ==GOLD: If c11 is juniper, then c11 is west.
+      -> c11 is west.
+    menu=21 gold=[If c11 is west and c11 is juniper, then c12 is violet.]
+    pick ==GOLD: If c11 is west and c11 is juniper, then c12 is violet.
+      -> c12 is violet.
+    menu=23 gold=[If c12 is violet, then c12 is north.]
+    pick ==GOLD: If c12 is violet, then c12 is north.
+      -> c12 is north.
+    menu=23 gold=[If c12 is north and c12 is violet, then c13 is juniper.]
+    pick ==GOLD: If c12 is north and c12 is violet, then c13 is juniper.
+      -> c13 is juniper.
+  RESULT solved=True steps=29 necessary=25
+
+=== JEPA d4 episode 1  depth=15 gold_len=29 rules=150
+  goal: Prove that c15 is pearl.
+
+    menu=3 gold=[If c0 is north and c0 is maple, then c1 is granite.]
+    pick feasible-off-path: If c0 is maple, then c0 is olive-side.
+      -> c0 is olive-side.
+    menu=2 gold=[If c0 is north and c0 is maple, then c1 is granite.]
+    pick feasible-off-path: If c0 is maple, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=1 gold=[If c0 is north and c0 is maple, then c1 is granite.]
+    pick ==GOLD: If c0 is north and c0 is maple, then c1 is granite.
+      -> c1 is granite.
+    menu=3 gold=[If c1 is granite, then c1 is south.]
+    pick ==GOLD: If c1 is granite, then c1 is south.
+      -> c1 is south.
+    menu=3 gold=[If c1 is south and c1 is granite, then c2 is willow.]
+    pick ==GOLD: If c1 is south and c1 is granite, then c2 is willow.
+      -> c2 is willow.
+    menu=5 gold=[If c2 is willow, then c2 is west.]
+    pick ==GOLD: If c2 is willow, then c2 is west.
+      -> c2 is west.
+    menu=5 gold=[If c2 is west and c2 is willow, then c3 is birch.]
+    pick ==GOLD: If c2 is west and c2 is willow, then c3 is birch.
+      -> c3 is birch.
+    menu=7 gold=[If c3 is birch, then c3 is east.]
+    pick ==GOLD: If c3 is birch, then c3 is east.
+      -> c3 is east.
+    menu=7 gold=[If c3 is east and c3 is birch, then c4 is cedar.]
+    pick ==GOLD: If c3 is east and c3 is birch, then c4 is cedar.
+      -> c4 is cedar.
+    menu=9 gold=[If c4 is cedar, then c4 is east.]
+    pick ==GOLD: If c4 is cedar, then c4 is east.
+      -> c4 is east.
+    menu=9 gold=[If c4 is east and c4 is cedar, then c5 is ivory.]
+    pick ==GOLD: If c4 is east and c4 is cedar, then c5 is ivory.
+      -> c5 is ivory.
+    menu=11 gold=[If c5 is ivory, then c5 is south.]
+    pick ==GOLD: If c5 is ivory, then c5 is south.
+      -> c5 is south.
+    menu=11 gold=[If c5 is south and c5 is ivory, then c6 is birch.]
+    pick ==GOLD: If c5 is south and c5 is ivory, then c6 is birch.
+      -> c6 is birch.
+    menu=13 gold=[If c6 is birch, then c6 is north.]
+    pick ==GOLD: If c6 is birch, then c6 is north.
+      -> c6 is north.
+    menu=13 gold=[If c6 is north and c6 is birch, then c7 is cedar.]
+    pick ==GOLD: If c6 is north and c6 is birch, then c7 is cedar.
+      -> c7 is cedar.
+    menu=15 gold=[If c7 is cedar, then c7 is south.]
+    pick ==GOLD: If c7 is cedar, then c7 is south.
+      -> c7 is south.
+    menu=15 gold=[If c7 is south and c7 is cedar, then c8 is harbor.]
+    pick ==GOLD: If c7 is south and c7 is cedar, then c8 is harbor.
+      -> c8 is harbor.
+    menu=17 gold=[If c8 is harbor, then c8 is west.]
+    pick ==GOLD: If c8 is harbor, then c8 is west.
+      -> c8 is west.
+    menu=17 gold=[If c8 is west and c8 is harbor, then c9 is pearl.]
+    pick ==GOLD: If c8 is west and c8 is harbor, then c9 is pearl.
+      -> c9 is pearl.
+    menu=19 gold=[If c9 is pearl, then c9 is west.]
+    pick ==GOLD: If c9 is pearl, then c9 is west.
+      -> c9 is west.
+    menu=19 gold=[If c9 is west and c9 is pearl, then c10 is granite.]
+    pick ==GOLD: If c9 is west and c9 is pearl, then c10 is granite.
+      -> c10 is granite.
+    menu=21 gold=[If c10 is granite, then c10 is south.]
+    pick ==GOLD: If c10 is granite, then c10 is south.
+      -> c10 is south.
+    menu=21 gold=[If c10 is south and c10 is granite, then c11 is birch.]
+    pick ==GOLD: If c10 is south and c10 is granite, then c11 is birch.
+      -> c11 is birch.
+    menu=23 gold=[If c11 is birch, then c11 is south.]
+    pick ==GOLD: If c11 is birch, then c11 is south.
+      -> c11 is south.
+    menu=23 gold=[If c11 is south and c11 is birch, then c12 is elm.]
+    pick ==GOLD: If c11 is south and c11 is birch, then c12 is elm.
+      -> c12 is elm.
+    menu=25 gold=[If c12 is elm, then c12 is south.]
+    pick ==GOLD: If c12 is elm, then c12 is south.
+      -> c12 is south.
+    menu=25 gold=[If c12 is south and c12 is elm, then c13 is elm.]
+    pick ==GOLD: If c12 is south and c12 is elm, then c13 is elm.
+      -> c13 is elm.
+    menu=27 gold=[If c13 is elm, then c13 is north.]
+    pick ==GOLD: If c13 is elm, then c13 is north.
+      -> c13 is north.
+    menu=27 gold=[If c13 is north and c13 is elm, then c14 is birch.]
+    pick ==GOLD: If c13 is north and c13 is elm, then c14 is birch.
+      -> c14 is birch.
+    menu=29 gold=[If c14 is birch, then c14 is east.]
+    pick ==GOLD: If c14 is birch, then c14 is east.
+      -> c14 is east.
+    menu=29 gold=[If c14 is east and c14 is birch, then c15 is pearl.]
+    pick ==GOLD: If c14 is east and c14 is birch, then c15 is pearl.
+      -> c15 is pearl.
+  RESULT solved=True steps=31 necessary=29
+
+=== JEPA d4 episode 2  depth=15 gold_len=29 rules=150
+  goal: Prove that c15 is hazel.
+
+    menu=3 gold=[If c0 is north and c0 is poppy, then c1 is cedar.]
+    pick feasible-off-path: If c0 is poppy, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=2 gold=[If c0 is north and c0 is poppy, then c1 is cedar.]
+    pick feasible-off-path: If c0 is poppy, then c0 is amber-side.
+      -> c0 is amber-side.
+    menu=1 gold=[If c0 is north and c0 is poppy, then c1 is cedar.]
+    pick ==GOLD: If c0 is north and c0 is poppy, then c1 is cedar.
+      -> c1 is cedar.
+    menu=3 gold=[If c1 is cedar, then c1 is north.]
+    pick ==GOLD: If c1 is cedar, then c1 is north.
+      -> c1 is north.
+    menu=3 gold=[If c1 is north and c1 is cedar, then c2 is slate.]
+    pick ==GOLD: If c1 is north and c1 is cedar, then c2 is slate.
+      -> c2 is slate.
+    menu=5 gold=[If c2 is slate, then c2 is north.]
+    pick ==GOLD: If c2 is slate, then c2 is north.
+      -> c2 is north.
+    menu=5 gold=[If c2 is north and c2 is slate, then c3 is olive.]
+    pick ==GOLD: If c2 is north and c2 is slate, then c3 is olive.
+      -> c3 is olive.
+    menu=7 gold=[If c3 is olive, then c3 is west.]
+    pick ==GOLD: If c3 is olive, then c3 is west.
+      -> c3 is west.
+    menu=7 gold=[If c3 is west and c3 is olive, then c4 is hazel.]
+    pick ==GOLD: If c3 is west and c3 is olive, then c4 is hazel.
+      -> c4 is hazel.
+    menu=9 gold=[If c4 is hazel, then c4 is south.]
+    pick ==GOLD: If c4 is hazel, then c4 is south.
+      -> c4 is south.
+    menu=9 gold=[If c4 is south and c4 is hazel, then c5 is slate.]
+    pick ==GOLD: If c4 is south and c4 is hazel, then c5 is slate.
+      -> c5 is slate.
+    menu=11 gold=[If c5 is slate, then c5 is west.]
+    pick ==GOLD: If c5 is slate, then c5 is west.
+      -> c5 is west.
+    menu=11 gold=[If c5 is west and c5 is slate, then c6 is birch.]
+    pick ==GOLD: If c5 is west and c5 is slate, then c6 is birch.
+      -> c6 is birch.
+    menu=13 gold=[If c6 is birch, then c6 is west.]
+    pick ==GOLD: If c6 is birch, then c6 is west.
+      -> c6 is west.
+    menu=13 gold=[If c6 is west and c6 is birch, then c7 is hazel.]
+    pick ==GOLD: If c6 is west and c6 is birch, then c7 is hazel.
+      -> c7 is hazel.
+    menu=15 gold=[If c7 is hazel, then c7 is west.]
+    pick ==GOLD: If c7 is hazel, then c7 is west.
+      -> c7 is west.
+    menu=15 gold=[If c7 is west and c7 is hazel, then c8 is meadow.]
+    pick ==GOLD: If c7 is west and c7 is hazel, then c8 is meadow.
+      -> c8 is meadow.
+    menu=17 gold=[If c8 is meadow, then c8 is east.]
+    pick ==GOLD: If c8 is meadow, then c8 is east.
+      -> c8 is east.
+    menu=17 gold=[If c8 is east and c8 is meadow, then c9 is cedar.]
+    pick ==GOLD: If c8 is east and c8 is meadow, then c9 is cedar.
+      -> c9 is cedar.
+    menu=19 gold=[If c9 is cedar, then c9 is south.]
+    pick ==GOLD: If c9 is cedar, then c9 is south.
+      -> c9 is south.
+    menu=19 gold=[If c9 is south and c9 is cedar, then c10 is violet.]
+    pick ==GOLD: If c9 is south and c9 is cedar, then c10 is violet.
+      -> c10 is violet.
+    menu=21 gold=[If c10 is violet, then c10 is south.]
+    pick ==GOLD: If c10 is violet, then c10 is south.
+      -> c10 is south.
+    menu=21 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick ==GOLD: If c10 is south and c10 is violet, then c11 is lime.
+      -> c11 is lime.
+    menu=23 gold=[If c11 is lime, then c11 is east.]
+    pick ==GOLD: If c11 is lime, then c11 is east.
+      -> c11 is east.
+    menu=23 gold=[If c11 is east and c11 is lime, then c12 is laurel.]
+    pick ==GOLD: If c11 is east and c11 is lime, then c12 is laurel.
+      -> c12 is laurel.
+    menu=25 gold=[If c12 is laurel, then c12 is east.]
+    pick ==GOLD: If c12 is laurel, then c12 is east.
+      -> c12 is east.
+    menu=25 gold=[If c12 is east and c12 is laurel, then c13 is violet.]
+    pick ==GOLD: If c12 is east and c12 is laurel, then c13 is violet.
+      -> c13 is violet.
+    menu=27 gold=[If c13 is violet, then c13 is east.]
+    pick ==GOLD: If c13 is violet, then c13 is east.
+      -> c13 is east.
+    menu=27 gold=[If c13 is east and c13 is violet, then c14 is coral.]
+    pick ==GOLD: If c13 is east and c13 is violet, then c14 is coral.
+      -> c14 is coral.
+    menu=29 gold=[If c14 is coral, then c14 is south.]
+    pick ==GOLD: If c14 is coral, then c14 is south.
+      -> c14 is south.
+    menu=29 gold=[If c14 is south and c14 is coral, then c15 is hazel.]
+    pick ==GOLD: If c14 is south and c14 is coral, then c15 is hazel.
+      -> c15 is hazel.
+  RESULT solved=True steps=31 necessary=29
+
+=== TOKEN-LM episode 0  depth=13 gold_len=25 rules=130
+  goal: Prove that c13 is juniper.
+
+    menu=3 gold=[If c0 is south and c0 is cedar, then c1 is pearl.]
+    pick ==GOLD: If c0 is south and c0 is cedar, then c1 is pearl.
+      -> c1 is pearl.
+    menu=5 gold=[If c1 is pearl, then c1 is south.]
+    pick ==GOLD: If c1 is pearl, then c1 is south.
+      -> c1 is south.
+    menu=5 gold=[If c1 is south and c1 is pearl, then c2 is maple.]
+    pick ==GOLD: If c1 is south and c1 is pearl, then c2 is maple.
+      -> c2 is maple.
+    menu=7 gold=[If c2 is maple, then c2 is north.]
+    pick ==GOLD: If c2 is maple, then c2 is north.
+      -> c2 is north.
+    menu=7 gold=[If c2 is north and c2 is maple, then c3 is violet.]
+    pick ==GOLD: If c2 is north and c2 is maple, then c3 is violet.
+      -> c3 is violet.
+    menu=9 gold=[If c3 is violet, then c3 is east.]
+    pick ==GOLD: If c3 is violet, then c3 is east.
+      -> c3 is east.
+    menu=9 gold=[If c3 is east and c3 is violet, then c4 is harbor.]
+    pick feasible-off-path: If c3 is violet, then c3 is willow-side.
+      -> c3 is willow-side.
+    menu=8 gold=[If c3 is east and c3 is violet, then c4 is harbor.]
+    pick feasible-off-path: If c3 is violet, then c3 is birch-side.
+      -> c3 is birch-side.
+    menu=7 gold=[If c3 is east and c3 is violet, then c4 is harbor.]
+    pick ==GOLD: If c3 is east and c3 is violet, then c4 is harbor.
+      -> c4 is harbor.
+    menu=9 gold=[If c4 is harbor, then c4 is south.]
+    pick ==GOLD: If c4 is harbor, then c4 is south.
+      -> c4 is south.
+    menu=9 gold=[If c4 is south and c4 is harbor, then c5 is maple.]
+    pick ==GOLD: If c4 is south and c4 is harbor, then c5 is maple.
+      -> c5 is maple.
+    menu=11 gold=[If c5 is maple, then c5 is west.]
+    pick ==GOLD: If c5 is maple, then c5 is west.
+      -> c5 is west.
+    menu=11 gold=[If c5 is west and c5 is maple, then c6 is ivory.]
+    pick feasible-off-path: If c5 is maple, then c5 is laurel-side.
+      -> c5 is laurel-side.
+    menu=10 gold=[If c5 is west and c5 is maple, then c6 is ivory.]
+    pick feasible-off-path: If c5 is maple, then c5 is orchid-side.
+      -> c5 is orchid-side.
+    menu=9 gold=[If c5 is west and c5 is maple, then c6 is ivory.]
+    pick ==GOLD: If c5 is west and c5 is maple, then c6 is ivory.
+      -> c6 is ivory.
+    menu=11 gold=[If c6 is ivory, then c6 is south.]
+    pick ==GOLD: If c6 is ivory, then c6 is south.
+      -> c6 is south.
+    menu=11 gold=[If c6 is south and c6 is ivory, then c7 is cobalt.]
+    pick ==GOLD: If c6 is south and c6 is ivory, then c7 is cobalt.
+      -> c7 is cobalt.
+    menu=13 gold=[If c7 is cobalt, then c7 is east.]
+    pick ==GOLD: If c7 is cobalt, then c7 is east.
+      -> c7 is east.
+    menu=13 gold=[If c7 is east and c7 is cobalt, then c8 is lime.]
+    pick ==GOLD: If c7 is east and c7 is cobalt, then c8 is lime.
+      -> c8 is lime.
+    menu=15 gold=[If c8 is lime, then c8 is west.]
+    pick ==GOLD: If c8 is lime, then c8 is west.
+      -> c8 is west.
+    menu=15 gold=[If c8 is west and c8 is lime, then c9 is maple.]
+    pick feasible-off-path: If c8 is lime, then c8 is meadow-side.
+      -> c8 is meadow-side.
+    menu=14 gold=[If c8 is west and c8 is lime, then c9 is maple.]
+    pick ==GOLD: If c8 is west and c8 is lime, then c9 is maple.
+      -> c9 is maple.
+    menu=16 gold=[If c9 is maple, then c9 is north.]
+    pick ==GOLD: If c9 is maple, then c9 is north.
+      -> c9 is north.
+    menu=16 gold=[If c9 is north and c9 is maple, then c10 is hazel.]
+    pick feasible-off-path: If c9 is maple, then c9 is meadow-side.
+      -> c9 is meadow-side.
+    menu=15 gold=[If c9 is north and c9 is maple, then c10 is hazel.]
+    pick feasible-off-path: If c9 is maple, then c9 is amber-side.
+      -> c9 is amber-side.
+    menu=14 gold=[If c9 is north and c9 is maple, then c10 is hazel.]
+    pick ==GOLD: If c9 is north and c9 is maple, then c10 is hazel.
+      -> c10 is hazel.
+    menu=16 gold=[If c10 is hazel, then c10 is south.]
+    pick ==GOLD: If c10 is hazel, then c10 is south.
+      -> c10 is south.
+    menu=16 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick feasible-off-path: If c10 is hazel, then c10 is amber-side.
+      -> c10 is amber-side.
+    menu=15 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick feasible-off-path: If c10 is hazel, then c10 is ruby-side.
+      -> c10 is ruby-side.
+    menu=14 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick feasible-off-path: If c8 is lime, then c8 is granite-side.
+      -> c8 is granite-side.
+    menu=13 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick feasible-off-path: If c7 is cobalt, then c7 is elm-side.
+      -> c7 is elm-side.
+    menu=12 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick feasible-off-path: If c7 is cobalt, then c7 is granite-side.
+      -> c7 is granite-side.
+    menu=11 gold=[If c10 is south and c10 is hazel, then c11 is juniper.]
+    pick ==GOLD: If c10 is south and c10 is hazel, then c11 is juniper.
+      -> c11 is juniper.
+    menu=13 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c6 is ivory, then c6 is orchid-side.
+      -> c6 is orchid-side.
+    menu=12 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c1 is pearl, then c1 is teal-side.
+      -> c1 is teal-side.
+    menu=11 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c6 is ivory, then c6 is elm-side.
+      -> c6 is elm-side.
+    menu=10 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c1 is pearl, then c1 is ruby-side.
+      -> c1 is ruby-side.
+    menu=9 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c2 is maple, then c2 is birch-side.
+      -> c2 is birch-side.
+    menu=8 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c2 is maple, then c2 is teal-side.
+      -> c2 is teal-side.
+    menu=7 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c0 is cedar, then c0 is amber-side.
+      -> c0 is amber-side.
+    menu=6 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c0 is cedar, then c0 is ruby-side.
+      -> c0 is ruby-side.
+    menu=5 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c4 is harbor, then c4 is laurel-side.
+      -> c4 is laurel-side.
+    menu=4 gold=[If c11 is juniper, then c11 is west.]
+    pick feasible-off-path: If c4 is harbor, then c4 is willow-side.
+      -> c4 is willow-side.
+    menu=3 gold=[If c11 is juniper, then c11 is west.]
+    pick ==GOLD: If c11 is juniper, then c11 is west.
+      -> c11 is west.
+    menu=3 gold=[If c11 is west and c11 is juniper, then c12 is violet.]
+    pick ==GOLD: If c11 is west and c11 is juniper, then c12 is violet.
+      -> c12 is violet.
+    menu=5 gold=[If c12 is violet, then c12 is north.]
+    pick ==GOLD: If c12 is violet, then c12 is north.
+      -> c12 is north.
+    menu=5 gold=[If c12 is north and c12 is violet, then c13 is juniper.]
+    pick feasible-off-path: If c12 is violet, then c12 is birch-side.
+      -> c12 is birch-side.
+    menu=4 gold=[If c12 is north and c12 is violet, then c13 is juniper.]
+    pick ==GOLD: If c12 is north and c12 is violet, then c13 is juniper.
+      -> c13 is juniper.
+  RESULT solved=True steps=48 necessary=25
+
+=== TOKEN-LM episode 1  depth=15 gold_len=29 rules=150
+  goal: Prove that c15 is pearl.
+
+    menu=3 gold=[If c0 is north and c0 is maple, then c1 is granite.]
+    pick feasible-off-path: If c0 is maple, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=2 gold=[If c0 is north and c0 is maple, then c1 is granite.]
+    pick ==GOLD: If c0 is north and c0 is maple, then c1 is granite.
+      -> c1 is granite.
+    menu=4 gold=[If c1 is granite, then c1 is south.]
+    pick ==GOLD: If c1 is granite, then c1 is south.
+      -> c1 is south.
+    menu=4 gold=[If c1 is south and c1 is granite, then c2 is willow.]
+    pick feasible-off-path: If c1 is granite, then c1 is olive-side.
+      -> c1 is olive-side.
+    menu=3 gold=[If c1 is south and c1 is granite, then c2 is willow.]
+    pick feasible-off-path: If c1 is granite, then c1 is slate-side.
+      -> c1 is slate-side.
+    menu=2 gold=[If c1 is south and c1 is granite, then c2 is willow.]
+    pick ==GOLD: If c1 is south and c1 is granite, then c2 is willow.
+      -> c2 is willow.
+    menu=4 gold=[If c2 is willow, then c2 is west.]
+    pick ==GOLD: If c2 is willow, then c2 is west.
+      -> c2 is west.
+    menu=4 gold=[If c2 is west and c2 is willow, then c3 is birch.]
+    pick feasible-off-path: If c2 is willow, then c2 is lime-side.
+      -> c2 is lime-side.
+    menu=3 gold=[If c2 is west and c2 is willow, then c3 is birch.]
+    pick ==GOLD: If c2 is west and c2 is willow, then c3 is birch.
+      -> c3 is birch.
+    menu=5 gold=[If c3 is birch, then c3 is east.]
+    pick ==GOLD: If c3 is birch, then c3 is east.
+      -> c3 is east.
+    menu=5 gold=[If c3 is east and c3 is birch, then c4 is cedar.]
+    pick feasible-off-path: If c3 is birch, then c3 is juniper-side.
+      -> c3 is juniper-side.
+    menu=4 gold=[If c3 is east and c3 is birch, then c4 is cedar.]
+    pick feasible-off-path: If c3 is birch, then c3 is lime-side.
+      -> c3 is lime-side.
+    menu=3 gold=[If c3 is east and c3 is birch, then c4 is cedar.]
+    pick ==GOLD: If c3 is east and c3 is birch, then c4 is cedar.
+      -> c4 is cedar.
+    menu=5 gold=[If c4 is cedar, then c4 is east.]
+    pick ==GOLD: If c4 is cedar, then c4 is east.
+      -> c4 is east.
+    menu=5 gold=[If c4 is east and c4 is cedar, then c5 is ivory.]
+    pick ==GOLD: If c4 is east and c4 is cedar, then c5 is ivory.
+      -> c5 is ivory.
+    menu=7 gold=[If c5 is ivory, then c5 is south.]
+    pick ==GOLD: If c5 is ivory, then c5 is south.
+      -> c5 is south.
+    menu=7 gold=[If c5 is south and c5 is ivory, then c6 is birch.]
+    pick feasible-off-path: If c5 is ivory, then c5 is orchid-side.
+      -> c5 is orchid-side.
+    menu=6 gold=[If c5 is south and c5 is ivory, then c6 is birch.]
+    pick feasible-off-path: If c5 is ivory, then c5 is laurel-side.
+      -> c5 is laurel-side.
+    menu=5 gold=[If c5 is south and c5 is ivory, then c6 is birch.]
+    pick ==GOLD: If c5 is south and c5 is ivory, then c6 is birch.
+      -> c6 is birch.
+    menu=7 gold=[If c6 is birch, then c6 is north.]
+    pick ==GOLD: If c6 is birch, then c6 is north.
+      -> c6 is north.
+    menu=7 gold=[If c6 is north and c6 is birch, then c7 is cedar.]
+    pick ==GOLD: If c6 is north and c6 is birch, then c7 is cedar.
+      -> c7 is cedar.
+    menu=9 gold=[If c7 is cedar, then c7 is south.]
+    pick ==GOLD: If c7 is cedar, then c7 is south.
+      -> c7 is south.
+    menu=9 gold=[If c7 is south and c7 is cedar, then c8 is harbor.]
+    pick feasible-off-path: If c7 is cedar, then c7 is cobalt-side.
+      -> c7 is cobalt-side.
+    menu=8 gold=[If c7 is south and c7 is cedar, then c8 is harbor.]
+    pick ==GOLD: If c7 is south and c7 is cedar, then c8 is harbor.
+      -> c8 is harbor.
+    menu=10 gold=[If c8 is harbor, then c8 is west.]
+    pick ==GOLD: If c8 is harbor, then c8 is west.
+      -> c8 is west.
+    menu=10 gold=[If c8 is west and c8 is harbor, then c9 is pearl.]
+    pick feasible-off-path: If c8 is harbor, then c8 is olive-side.
+      -> c8 is olive-side.
+    menu=9 gold=[If c8 is west and c8 is harbor, then c9 is pearl.]
+    pick feasible-off-path: If c8 is harbor, then c8 is cobalt-side.
+      -> c8 is cobalt-side.
+    menu=8 gold=[If c8 is west and c8 is harbor, then c9 is pearl.]
+    pick ==GOLD: If c8 is west and c8 is harbor, then c9 is pearl.
+      -> c9 is pearl.
+    menu=10 gold=[If c9 is pearl, then c9 is west.]
+    pick feasible-off-path: If c9 is pearl, then c9 is olive-side.
+      -> c9 is olive-side.
+    menu=9 gold=[If c9 is pearl, then c9 is west.]
+    pick ==GOLD: If c9 is pearl, then c9 is west.
+      -> c9 is west.
+    menu=9 gold=[If c9 is west and c9 is pearl, then c10 is granite.]
+    pick ==GOLD: If c9 is west and c9 is pearl, then c10 is granite.
+      -> c10 is granite.
+    menu=11 gold=[If c10 is granite, then c10 is south.]
+    pick feasible-off-path: If c10 is granite, then c10 is lime-side.
+      -> c10 is lime-side.
+    menu=10 gold=[If c10 is granite, then c10 is south.]
+    pick ==GOLD: If c10 is granite, then c10 is south.
+      -> c10 is south.
+    menu=10 gold=[If c10 is south and c10 is granite, then c11 is birch.]
+    pick feasible-off-path: If c9 is pearl, then c9 is slate-side.
+      -> c9 is slate-side.
+    menu=9 gold=[If c10 is south and c10 is granite, then c11 is birch.]
+    pick feasible-off-path: If c10 is granite, then c10 is slate-side.
+      -> c10 is slate-side.
+    menu=8 gold=[If c10 is south and c10 is granite, then c11 is birch.]
+    pick feasible-off-path: If c7 is cedar, then c7 is violet-side.
+      -> c7 is violet-side.
+    menu=7 gold=[If c10 is south and c10 is granite, then c11 is birch.]
+    pick ==GOLD: If c10 is south and c10 is granite, then c11 is birch.
+      -> c11 is birch.
+    menu=9 gold=[If c11 is birch, then c11 is south.]
+    pick feasible-off-path: If c4 is cedar, then c4 is juniper-side.
+      -> c4 is juniper-side.
+    menu=8 gold=[If c11 is birch, then c11 is south.]
+    pick feasible-off-path: If c4 is cedar, then c4 is laurel-side.
+      -> c4 is laurel-side.
+    menu=7 gold=[If c11 is birch, then c11 is south.]
+    pick feasible-off-path: If c6 is birch, then c6 is orchid-side.
+      -> c6 is orchid-side.
+    menu=6 gold=[If c11 is birch, then c11 is south.]
+    pick feasible-off-path: If c0 is maple, then c0 is olive-side.
+      -> c0 is olive-side.
+    menu=5 gold=[If c11 is birch, then c11 is south.]
+    pick feasible-off-path: If c6 is birch, then c6 is violet-side.
+      -> c6 is violet-side.
+    menu=4 gold=[If c11 is birch, then c11 is south.]
+    pick feasible-off-path: If c2 is willow, then c2 is slate-side.
+      -> c2 is slate-side.
+    menu=3 gold=[If c11 is birch, then c11 is south.]
+    pick ==GOLD: If c11 is birch, then c11 is south.
+      -> c11 is south.
+    menu=3 gold=[If c11 is south and c11 is birch, then c12 is elm.]
+    pick ==GOLD: If c11 is south and c11 is birch, then c12 is elm.
+      -> c12 is elm.
+    menu=5 gold=[If c12 is elm, then c12 is south.]
+    pick feasible-off-path: If c12 is elm, then c12 is laurel-side.
+      -> c12 is laurel-side.
+    menu=4 gold=[If c12 is elm, then c12 is south.]
+    pick ==GOLD: If c12 is elm, then c12 is south.
+      -> c12 is south.
+    menu=4 gold=[If c12 is south and c12 is elm, then c13 is elm.]
+    pick feasible-off-path: If c12 is elm, then c12 is juniper-side.
+      -> c12 is juniper-side.
+    menu=3 gold=[If c12 is south and c12 is elm, then c13 is elm.]
+    pick ==GOLD: If c12 is south and c12 is elm, then c13 is elm.
+      -> c13 is elm.
+    menu=5 gold=[If c13 is elm, then c13 is north.]
+    pick feasible-off-path: If c13 is elm, then c13 is laurel-side.
+      -> c13 is laurel-side.
+    menu=4 gold=[If c13 is elm, then c13 is north.]
+    pick ==GOLD: If c13 is elm, then c13 is north.
+      -> c13 is north.
+    menu=4 gold=[If c13 is north and c13 is elm, then c14 is birch.]
+    pick ==GOLD: If c13 is north and c13 is elm, then c14 is birch.
+      -> c14 is birch.
+    menu=6 gold=[If c14 is birch, then c14 is east.]
+    pick feasible-off-path: If c13 is elm, then c13 is orchid-side.
+      -> c13 is orchid-side.
+    menu=5 gold=[If c14 is birch, then c14 is east.]
+    pick feasible-off-path: If c11 is birch, then c11 is lime-side.
+      -> c11 is lime-side.
+    menu=4 gold=[If c14 is birch, then c14 is east.]
+    pick feasible-off-path: If c11 is birch, then c11 is juniper-side.
+      -> c11 is juniper-side.
+    menu=3 gold=[If c14 is birch, then c14 is east.]
+    pick ==GOLD: If c14 is birch, then c14 is east.
+      -> c14 is east.
+    menu=3 gold=[If c14 is east and c14 is birch, then c15 is pearl.]
+    pick ==GOLD: If c14 is east and c14 is birch, then c15 is pearl.
+      -> c15 is pearl.
+  RESULT solved=True steps=57 necessary=29
+
+=== TOKEN-LM episode 2  depth=15 gold_len=29 rules=150
+  goal: Prove that c15 is hazel.
+
+    menu=3 gold=[If c0 is north and c0 is poppy, then c1 is cedar.]
+    pick feasible-off-path: If c0 is poppy, then c0 is cobalt-side.
+      -> c0 is cobalt-side.
+    menu=2 gold=[If c0 is north and c0 is poppy, then c1 is cedar.]
+    pick ==GOLD: If c0 is north and c0 is poppy, then c1 is cedar.
+      -> c1 is cedar.
+    menu=4 gold=[If c1 is cedar, then c1 is north.]
+    pick feasible-off-path: If c1 is cedar, then c1 is cobalt-side.
+      -> c1 is cobalt-side.
+    menu=3 gold=[If c1 is cedar, then c1 is north.]
+    pick ==GOLD: If c1 is cedar, then c1 is north.
+      -> c1 is north.
+    menu=3 gold=[If c1 is north and c1 is cedar, then c2 is slate.]
+    pick ==GOLD: If c1 is north and c1 is cedar, then c2 is slate.
+      -> c2 is slate.
+    menu=5 gold=[If c2 is slate, then c2 is north.]
+    pick ==GOLD: If c2 is slate, then c2 is north.
+      -> c2 is north.
+    menu=5 gold=[If c2 is north and c2 is slate, then c3 is olive.]
+    pick feasible-off-path: If c2 is slate, then c2 is pearl-side.
+      -> c2 is pearl-side.
+    menu=4 gold=[If c2 is north and c2 is slate, then c3 is olive.]
+    pick feasible-off-path: If c2 is slate, then c2 is ivory-side.
+      -> c2 is ivory-side.
+    menu=3 gold=[If c2 is north and c2 is slate, then c3 is olive.]
+    pick ==GOLD: If c2 is north and c2 is slate, then c3 is olive.
+      -> c3 is olive.
+    menu=5 gold=[If c3 is olive, then c3 is west.]
+    pick ==GOLD: If c3 is olive, then c3 is west.
+      -> c3 is west.
+    menu=5 gold=[If c3 is west and c3 is olive, then c4 is hazel.]
+    pick feasible-off-path: If c3 is olive, then c3 is pearl-side.
+      -> c3 is pearl-side.
+    menu=4 gold=[If c3 is west and c3 is olive, then c4 is hazel.]
+    pick feasible-off-path: If c3 is olive, then c3 is teal-side.
+      -> c3 is teal-side.
+    menu=3 gold=[If c3 is west and c3 is olive, then c4 is hazel.]
+    pick ==GOLD: If c3 is west and c3 is olive, then c4 is hazel.
+      -> c4 is hazel.
+    menu=5 gold=[If c4 is hazel, then c4 is south.]
+    pick ==GOLD: If c4 is hazel, then c4 is south.
+      -> c4 is south.
+    menu=5 gold=[If c4 is south and c4 is hazel, then c5 is slate.]
+    pick feasible-off-path: If c4 is hazel, then c4 is teal-side.
+      -> c4 is teal-side.
+    menu=4 gold=[If c4 is south and c4 is hazel, then c5 is slate.]
+    pick feasible-off-path: If c4 is hazel, then c4 is maple-side.
+      -> c4 is maple-side.
+    menu=3 gold=[If c4 is south and c4 is hazel, then c5 is slate.]
+    pick ==GOLD: If c4 is south and c4 is hazel, then c5 is slate.
+      -> c5 is slate.
+    menu=5 gold=[If c5 is slate, then c5 is west.]
+    pick ==GOLD: If c5 is slate, then c5 is west.
+      -> c5 is west.
+    menu=5 gold=[If c5 is west and c5 is slate, then c6 is birch.]
+    pick feasible-off-path: If c5 is slate, then c5 is juniper-side.
+      -> c5 is juniper-side.
+    menu=4 gold=[If c5 is west and c5 is slate, then c6 is birch.]
+    pick feasible-off-path: If c5 is slate, then c5 is maple-side.
+      -> c5 is maple-side.
+    menu=3 gold=[If c5 is west and c5 is slate, then c6 is birch.]
+    pick ==GOLD: If c5 is west and c5 is slate, then c6 is birch.
+      -> c6 is birch.
+    menu=5 gold=[If c6 is birch, then c6 is west.]
+    pick ==GOLD: If c6 is birch, then c6 is west.
+      -> c6 is west.
+    menu=5 gold=[If c6 is west and c6 is birch, then c7 is hazel.]
+    pick ==GOLD: If c6 is west and c6 is birch, then c7 is hazel.
+      -> c7 is hazel.
+    menu=7 gold=[If c7 is hazel, then c7 is west.]
+    pick feasible-off-path: If c7 is hazel, then c7 is amber-side.
+      -> c7 is amber-side.
+    menu=6 gold=[If c7 is hazel, then c7 is west.]
+    pick ==GOLD: If c7 is hazel, then c7 is west.
+      -> c7 is west.
+    menu=6 gold=[If c7 is west and c7 is hazel, then c8 is meadow.]
+    pick ==GOLD: If c7 is west and c7 is hazel, then c8 is meadow.
+      -> c8 is meadow.
+    menu=8 gold=[If c8 is meadow, then c8 is east.]
+    pick ==GOLD: If c8 is meadow, then c8 is east.
+      -> c8 is east.
+    menu=8 gold=[If c8 is east and c8 is meadow, then c9 is cedar.]
+    pick ==GOLD: If c8 is east and c8 is meadow, then c9 is cedar.
+      -> c9 is cedar.
+    menu=10 gold=[If c9 is cedar, then c9 is south.]
+    pick ==GOLD: If c9 is cedar, then c9 is south.
+      -> c9 is south.
+    menu=10 gold=[If c9 is south and c9 is cedar, then c10 is violet.]
+    pick feasible-off-path: If c9 is cedar, then c9 is cobalt-side.
+      -> c9 is cobalt-side.
+    menu=9 gold=[If c9 is south and c9 is cedar, then c10 is violet.]
+    pick ==GOLD: If c9 is south and c9 is cedar, then c10 is violet.
+      -> c10 is violet.
+    menu=11 gold=[If c10 is violet, then c10 is south.]
+    pick ==GOLD: If c10 is violet, then c10 is south.
+      -> c10 is south.
+    menu=11 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick feasible-off-path: If c8 is meadow, then c8 is amber-side.
+      -> c8 is amber-side.
+    menu=10 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick feasible-off-path: If c8 is meadow, then c8 is cobalt-side.
+      -> c8 is cobalt-side.
+    menu=9 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick feasible-off-path: If c10 is violet, then c10 is pearl-side.
+      -> c10 is pearl-side.
+    menu=8 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick feasible-off-path: If c7 is hazel, then c7 is elm-side.
+      -> c7 is elm-side.
+    menu=7 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick feasible-off-path: If c9 is cedar, then c9 is ivory-side.
+      -> c9 is ivory-side.
+    menu=6 gold=[If c10 is south and c10 is violet, then c11 is lime.]
+    pick ==GOLD: If c10 is south and c10 is violet, then c11 is lime.
+      -> c11 is lime.
+    menu=8 gold=[If c11 is lime, then c11 is east.]
+    pick feasible-off-path: If c10 is violet, then c10 is ivory-side.
+      -> c10 is ivory-side.
+    menu=7 gold=[If c11 is lime, then c11 is east.]
+    pick feasible-off-path: If c1 is cedar, then c1 is ivory-side.
+      -> c1 is ivory-side.
+    menu=6 gold=[If c11 is lime, then c11 is east.]
+    pick feasible-off-path: If c6 is birch, then c6 is elm-side.
+      -> c6 is elm-side.
+    menu=5 gold=[If c11 is lime, then c11 is east.]
+    pick feasible-off-path: If c6 is birch, then c6 is juniper-side.
+      -> c6 is juniper-side.
+    menu=4 gold=[If c11 is lime, then c11 is east.]
+    pick feasible-off-path: If c0 is poppy, then c0 is amber-side.
+      -> c0 is amber-side.
+    menu=3 gold=[If c11 is lime, then c11 is east.]
+    pick ==GOLD: If c11 is lime, then c11 is east.
+      -> c11 is east.
+    menu=3 gold=[If c11 is east and c11 is lime, then c12 is laurel.]
+    pick ==GOLD: If c11 is east and c11 is lime, then c12 is laurel.
+      -> c12 is laurel.
+    menu=5 gold=[If c12 is laurel, then c12 is east.]
+    pick feasible-off-path: If c12 is laurel, then c12 is teal-side.
+      -> c12 is teal-side.
+    menu=4 gold=[If c12 is laurel, then c12 is east.]
+    pick ==GOLD: If c12 is laurel, then c12 is east.
+      -> c12 is east.
+    menu=4 gold=[If c12 is east and c12 is laurel, then c13 is violet.]
+    pick ==GOLD: If c12 is east and c12 is laurel, then c13 is violet.
+      -> c13 is violet.
+    menu=6 gold=[If c13 is violet, then c13 is east.]
+    pick feasible-off-path: If c12 is laurel, then c12 is maple-side.
+      -> c12 is maple-side.
+    menu=5 gold=[If c13 is violet, then c13 is east.]
+    pick feasible-off-path: If c11 is lime, then c11 is teal-side.
+      -> c11 is teal-side.
+    menu=4 gold=[If c13 is violet, then c13 is east.]
+    pick ==GOLD: If c13 is violet, then c13 is east.
+      -> c13 is east.
+    menu=4 gold=[If c13 is east and c13 is violet, then c14 is coral.]
+    pick ==GOLD: If c13 is east and c13 is violet, then c14 is coral.
+      -> c14 is coral.
+    menu=6 gold=[If c14 is coral, then c14 is south.]
+    pick feasible-off-path: If c13 is violet, then c13 is juniper-side.
+      -> c13 is juniper-side.
+    menu=5 gold=[If c14 is coral, then c14 is south.]
+    pick feasible-off-path: If c11 is lime, then c11 is pearl-side.
+      -> c11 is pearl-side.
+    menu=4 gold=[If c14 is coral, then c14 is south.]
+    pick feasible-off-path: If c13 is violet, then c13 is maple-side.
+      -> c13 is maple-side.
+    menu=3 gold=[If c14 is coral, then c14 is south.]
+    pick ==GOLD: If c14 is coral, then c14 is south.
+      -> c14 is south.
+    menu=3 gold=[If c14 is south and c14 is coral, then c15 is hazel.]
+    pick ==GOLD: If c14 is south and c14 is coral, then c15 is hazel.
+      -> c15 is hazel.
+  RESULT solved=True steps=57 necessary=29

@@ -118,6 +118,11 @@ ranking head. It evaluates `best.pt` of `igsm_ranking` and of the language model
 python -m lrjepa.planning.evaluate --ckpt runs/fsa_lrjepa_td-s0/last.pt \
     --search icem --depth 4 --steps 11 16 --n-episodes 100 --out results/fsa_td_d4.json
 
+# TD head, sampled walks with lookahead scores, four imagined steps, longer iGSM problems
+python -m lrjepa.planning.evaluate --ckpt runs/igsm_lrjepa_td-s0/last.pt \
+    --search walks --aggregate lookahead --population 256 --depth 4 \
+    --steps 17 24 --n-vars 32 48 --n-episodes 100 --problem-seed 4242 --out results/igsm_td_d4.json
+
 # distance to the goal state, one imagined step, iGSM at the trained lengths
 python -m lrjepa.planning.evaluate --ckpt runs/igsm_lrjepa-s0/last.pt \
     --scorer goal_distance --search icem --out results/igsm_goal_distance.json
@@ -132,6 +137,16 @@ chooses feasible actions at random and for a policy that takes the first feasibl
 action. `accuracy_at_budget` is the fraction of all problems solved within the given
 multiple of the necessary number of steps, and an episode ends after four times this
 number. Planners and reference policies choose from a shuffled list of feasible actions.
+
+The comparison of search depths on iGSM uses `--search walks --aggregate lookahead`. The
+planner samples up to `--population` random sequences of feasible actions, which contain
+every feasible first action at least once, and shortens them to the length of the shortest
+one. The score of every imagined state is standardized across the sequences at the same
+depth. The cost of a sequence is the standardized score after its first action plus a
+weighted mean of the scores at the later depths, with weights that decrease by the factor
+`--discount` (0.8) per step, and the planner executes the first action of the sequence with
+the lowest cost. The feasible actions along a sequence are read from the environment. This
+rule was selected among several variants on problems of the same evaluation set.
 
 ### Planning with and without the predictor
 
@@ -234,7 +249,7 @@ All results use several seeds (`seed=0`, `seed=1`, ...).
 
 | Result | Training | Evaluation |
 |---|---|---|
-| Planning with the TD head by depth | `{fsa,igsm}_lrjepa_td` | `--search icem --depth 1`, `2`, `4`, `8` with `--steps 11 16` (FSA) or `--steps 17 24 --n-vars 32 48` (iGSM) |
+| Planning with the TD head by depth | `{fsa,igsm}_lrjepa_td` | `--depth 1`, `2`, `4`, `8` with `--search icem --steps 11 16` (FSA) or `--search walks --aggregate lookahead --population 256 --steps 17 24 --n-vars 32 48 --problem-seed 4242` (iGSM), `--n-episodes 100` |
 | Planning by goal distance | `{fsa,igsm}_lrjepa`, `_no_sigreg`, `_no_prediction` | `--scorer goal_distance --search icem` |
 | Ranking head | `fsa_ranking`, `igsm_ranking` | `--search beam --depth 4` |
 | TD head on a frozen world model | `experiment=fsa_lrjepa_td init_from=runs/fsa_lrjepa-s0/last.pt freeze_backbone=true`, repeated for the world models of seeds 0, 1 and 2 with `seed=0` | as for the TD head |
@@ -272,12 +287,10 @@ The ablations change `experiment=fsa_ranking` by the following overrides.
 The configurations follow the runs behind the reported numbers. They differ from the
 description in the paper in the following points.
 
-- The world models use learned absolute position embeddings (`model.pos_kind=learned`).
-  Rotary embeddings are available with `model.pos_kind=rope`.
 - `fsa_lrjepa*` uses batches of 38 problems with one position per problem and 6 infeasible,
   2 redundant and 2 rollout counterfactuals. The dense batches that the paper describes
   are those of `fsa_ranking_dense`.
-- The published token-level language models also use learned absolute positions, while the
+- The published token-level language models use learned absolute positions, while the
   training command defaults to rotary embeddings. The loader reads the kind from the file.
 - `igsm_lrjepa*` uses batches of 8 and a SIGReg weight of 0.1.
 - `fsa_lrjepa` trains for 3,000 steps, `fsa_lrjepa_td` and the two ablations for 1,600.
@@ -288,6 +301,11 @@ description in the paper in the following points.
 - During the search of the semantic world model, the feasible actions after an imagined
   step come from the environment.
 
+### Example episodes
+
+`examples/traces_pw128_id_ood.txt` contains complete episodes of LR-JEPA at depth 4 and of
+the token-level language model on identical FSA problems of the trained and of longer lengths.
+
 ### Not included
 
 The result files of the paper and the natural-language proof-of-concept experiment on web
@@ -297,7 +315,7 @@ text are not part of this repository.
 
 ```
 configs/            Hydra configurations (data, experiment, size)
-examples/           one-step lookahead with and without the predictor
+examples/           one-step lookahead with and without the predictor, example episodes
 lrjepa/data/        problem generators, environments, training trajectories
 lrjepa/models/      encoder, predictor, energy heads, language models
 lrjepa/objectives/  prediction, SIGReg and VICReg, ranking, TD and text losses

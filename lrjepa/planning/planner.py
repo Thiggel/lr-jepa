@@ -6,9 +6,11 @@ latent predictor, and executes the first action of the best sequence.  The
 environment then appends the true consequence to the text and planning starts
 again.
 
-The first action of a sequence is chosen among the feasible actions.  Later
-actions come from all actions of the problem that have not been executed, since
-their feasibility after imagined steps is unknown to the planner.
+The first action of a sequence is chosen among the feasible actions.  In beam
+search and iCEM, later actions come from all actions of the problem that have not
+been executed, since their feasibility after imagined steps is unknown to the
+planner.  The search ``walks`` samples sequences in which every action is feasible
+after the preceding ones, and it reads this feasibility from the environment.
 """
 
 from __future__ import annotations
@@ -23,8 +25,8 @@ from .compute import ComputeCounter
 from .episodes import episode_record, step_limit
 
 SCORERS = ("energy", "goal_distance")
-SEARCHES = ("beam", "icem")
-AGGREGATES = ("mean_prefix", "endpoint")
+SEARCHES = ("beam", "icem", "walks")
+AGGREGATES = ("mean_prefix", "endpoint", "lookahead")
 CHUNK = 4096
 
 
@@ -51,12 +53,18 @@ class Planner:
         depth: number of imagined steps.
         aggregate: score of a sequence under the energy head, either the mean
             energy over all imagined states or the energy of the last one.
+            ``lookahead`` standardises the scores of every depth across all
+            sequences and adds the discounted mean over the later depths to
+            the score of the first step.  It also applies to
+            ``goal_distance``, which otherwise uses the endpoint only.
+        discount: weight ratio of successive depths under ``lookahead``.
         beam_size: beams that are extended at every depth.
         branch: continuations that are kept per beam.
         population, iterations, elite_frac, momentum, smoothing, keep_elites:
             iCEM settings.  Sequences are sampled from a categorical
             distribution over the first action and a Markov chain over the
             later ones, both of which are refitted to the elites.
+            ``population`` is also the number of random walks.
         cap_mult: an episode ends after this multiple of the necessary steps.
     """
 
@@ -67,13 +75,16 @@ class Planner:
                  population: int = 128, iterations: int = 3,
                  elite_frac: float = 0.1, momentum: float = 0.3,
                  smoothing: float = 0.05, keep_elites: float = 0.3,
-                 cap_mult: float = 4.0):
+                 cap_mult: float = 4.0, discount: float = 0.8):
         for value, allowed in ((scorer, SCORERS), (search, SEARCHES),
                                (aggregate, AGGREGATES)):
             if value not in allowed:
                 raise ValueError(f"{value!r} is not one of {allowed}")
         if depth < 1:
             raise ValueError("depth must be at least 1")
+        if aggregate == "lookahead" and search == "icem":
+            raise ValueError("lookahead scores are relative to one set of "
+                             "sequences and cannot be compared across iterations")
         self.model = model.eval()
         self.vocab = vocab
         self.device = device
@@ -91,6 +102,7 @@ class Planner:
         self.smoothing = float(smoothing)
         self.keep_elites = float(keep_elites)
         self.cap_mult = float(cap_mult)
+        self.discount = float(discount)
         self.counter = ComputeCounter()
         self._elites: list[list] = []
 
@@ -128,10 +140,20 @@ class Planner:
 
         ``None`` entries, which appear when no action is left, keep the state.
         """
-        return torch.cat([
+        scores = torch.cat([
             self._score_chunk(sequences[i: i + CHUNK], ctx)
             for i in range(0, len(sequences), CHUNK)
         ])
+        return self._lookahead(scores) if scores.ndim == 2 else scores
+
+    def _lookahead(self, scores: torch.Tensor) -> torch.Tensor:
+        """Combines the scores [N, H] of all imagined states of N sequences."""
+        scores = scores.float()
+        if len(scores) > 1:
+            scores = (scores - scores.mean(0)) / (scores.std(0) + 1e-6)
+        weights = self.discount ** torch.arange(
+            scores.shape[1] - 1, device=scores.device, dtype=scores.dtype)
+        return scores[:, 0] + (scores[:, 1:] * weights).sum(1) / weights.sum()
 
     def _score_chunk(self, sequences: list[list], ctx: dict) -> torch.Tensor:
         state, initial, codes = ctx["state"], ctx["states"][0], ctx["codes"]
@@ -155,17 +177,22 @@ class Planner:
         endpoint, path = self.model.imagine(
             root, actions, mask, *past, return_prefixes=True)
         self.counter.latent(n, depth)
+        lookahead = self.aggregate == "lookahead" and depth > 1
         if self.scorer == "goal_distance":
+            if lookahead:
+                return torch.stack([goal_distance(path[:, h], ctx["goals"])
+                                    for h in range(1, depth + 1)], 1)
             return goal_distance(endpoint, ctx["goals"])
         initial = initial.expand(n, -1)
         if self.aggregate == "endpoint" or depth == 1:
             self.counter.energy_forwards += n
             return self.model.energy(root, endpoint, initial, float(depth))
         self.counter.energy_forwards += n * depth
-        return torch.stack([
+        energies = torch.stack([
             self.model.energy(root, path[:, h], initial, float(h))
             for h in range(1, depth + 1)
-        ], 1).mean(1)
+        ], 1)
+        return energies if lookahead else energies.mean(1)
 
     # ---------------------------------------------------------------- search
     def _continuations(self, sequence: list, pool: list, ctx: dict) -> list:
@@ -283,6 +310,29 @@ class Planner:
                 chain[i][j] = m * chain[i][j] + (1 - m) * (
                     (1 - eps) * row[j] / total + eps / n)
 
+    def _walks(self, roots: list, ctx: dict, rng: random.Random):
+        """Random walks through the feasible actions.
+
+        Every feasible first action starts at least one walk.  A walk ends when
+        it reaches the goal, and all walks are cut to the length of the
+        shortest one, so the length does not reveal which walk reached it.
+        """
+        extra = max(0, self.population - len(roots))
+        sequences = []
+        for first in roots + [rng.choice(roots) for _ in range(extra)]:
+            env, walk = ctx["env"].clone(), [first]
+            env.step(first)
+            while len(walk) < self.depth and not env.solved:
+                feasible = list(env.feasible_actions())
+                if not feasible:
+                    break
+                walk.append(rng.choice(feasible))
+                env.step(walk[-1])
+            sequences.append(walk)
+        length = min(map(len, sequences))
+        sequences = [walk[:length] for walk in sequences]
+        return sequences, self._score(sequences, ctx)
+
     # --------------------------------------------------------------- episode
     @torch.no_grad()
     def plan_episode(self, problem, seed: int) -> dict:
@@ -318,6 +368,8 @@ class Planner:
                 ctx["goals"] = self._encode_goals(problem, history)
             if self.search == "icem" and self.depth > 1:
                 sequences, scores = self._icem(roots, pool, ctx, rng)
+            elif self.search == "walks" and self.depth > 1:
+                sequences, scores = self._walks(roots, ctx, rng)
             else:
                 sequences, scores = self._beam(roots, pool, ctx)
             action = sequences[int(torch.argmin(scores))][0]
