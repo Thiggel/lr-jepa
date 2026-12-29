@@ -12,7 +12,8 @@ consequence of an executed step and the encoder reads it.
 The repository contains
 
 - the generators of the two problem families, **FSA** (rule application) and
-  **iGSM** (arithmetic modulo 23), with their environments,
+  **iGSM** (arithmetic modulo 23, following [Ye et al., 2025](#citation)), with their
+  environments,
 - the world model, all training objectives and the planners,
 - the baselines of the paper, and
 - the training configurations of the main results and the ablations.
@@ -337,5 +338,16 @@ tests/              generators, metric, training
 ```
 
 The iGSM problems follow the design of Ye et al., *Physics of Language Models: Part 2.1,
-Grade-School Math and the Hidden Reasoning Process* (2024). The generator in this
-repository is an independent implementation. The code is released under the MIT license.
+Grade-School Math and the Hidden Reasoning Process*. The generator in this repository is an
+independent implementation. If you use the iGSM problems, please also cite
+
+```bibtex
+@inproceedings{ye2025physics,
+  title     = {Physics of Language Models: Part 2.1, Grade-School Math and the Hidden Reasoning Process},
+  author    = {Ye, Tian and Xu, Zicheng and Li, Yuanzhi and Allen-Zhu, Zeyuan},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+```
+
+The code is released under the MIT license.
